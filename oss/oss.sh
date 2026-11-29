@@ -3,14 +3,14 @@
 set -o nounset
 set -o errexit
 
-# Shell实现OSS上传，下载，删除功能
+# Shell 实现 OSS 上传，下载，删除功能
 # OSS 上传，下载，删除
 #
 # Date:     2020-05-26
 # Author:   fdipzone
 # Ver:      1.0
 
-# OSS配置
+# OSS 配置
 readonly endpoint="${OSS_ENDPOINT}"
 readonly bucket="${OSS_BUCKET}"
 readonly access_id="${OSS_ACCESS_ID}"

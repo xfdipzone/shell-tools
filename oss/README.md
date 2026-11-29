@@ -1,12 +1,12 @@
-# shell-oss
+# oss
 
-Shell实现OSS上传，下载，删除工具
+Shell 实现 OSS 上传，下载，删除工具
 
 ---
 
 ## 介绍
 
-使用 `shell` 实现一个小工具，提供OSS的上传，下载，删除功能。
+使用 `shell` 实现一个小工具，提供 OSS 的上传，下载，删除功能。
 
 ---
 
@@ -15,7 +15,7 @@ Shell实现OSS上传，下载，删除工具
 ### 设定
 
 ```shell
-# OSS配置
+# OSS 配置
 readonly endpoint="${OSS_ENDPOINT}"
 readonly bucket="${OSS_BUCKET}"
 readonly access_id="${OSS_ACCESS_ID}"
@@ -27,17 +27,17 @@ readonly access_key="${OSS_ACCESS_KEY}"
 上传
 
 ```shell
-./shell_oss.sh put local.png oss.png
+./oss.sh put local.png oss.png
 ```
 
 下载
 
 ```shell
-./shell_oss.sh get oss.png local.png
+./oss.sh get oss.png local.png
 ```
 
 删除
 
 ```shell
-./shell_oss.sh del oss.png
+./oss.sh del oss.png
 ```
