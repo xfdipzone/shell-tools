@@ -1,6 +1,6 @@
 # Shell-Tools
 
-Shell开发的小程序工具，不定期更新。
+Shell 开发的小程序工具，不定期更新。
 
 ---
 
@@ -14,7 +14,7 @@ Shell开发的小程序工具，不定期更新。
 
 * [批量压缩图片工具](./image-compress) (image-compress)
 
-* [Shell实现OSS上传下载删除工具](./shell-oss) (shell-oss)
+* [OSS 上传下载删除工具](./oss) (oss)
 
 * [终端文本高亮输出工具](./highlight) (highlight)
 
