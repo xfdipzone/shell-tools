@@ -3,49 +3,53 @@
 set -o nounset
 set -o errexit
 
-# 更新CSS文件内引用文件的版本
-# 如background:url('images/test.jpg'); 更新为 background:url('images/test.jpg?20191224121212');
+# 更新 CSS 文件内引用文件的版本
+# 如 background:url('images/test.jpg'); 更新为 background:url('images/test.jpg?20261130121212');
 #
 # Date:     2019-12-24
 # Author:   fdipzone
 # Ver:      1.0
 
-css_tmpl_path="/tmp/css_tmpl"       # css tmpl path
-css_path="/tmp/css"                 # css path
-replace_tags=(".png" ".jpg" ".gif") # file type
-convertnum=0                        # save convert num
-search_child=$1                     # search child
+css_template_path="/tmp/css_template"   # css template path
+css_path="/tmp/css"                     # css path
+replace_tags=(".png" ".jpg" ".gif")     # file type
+convert_num=0                           # save convert num
+search_child=${1:-0}                    # search child 0: 不遍历子目录（默认） 1: 遍历子目录
 
-echo ${search_child:=0} > /dev/null
-
+# 创建新版本的 CSS 引用文件
 function create(){
-    tmplfile=$1
-    dfile=$2
+    template_file=$1
+    dest_file=$2
 
-    dfolder=${dfile%/*}
+    dest_folder=${dest_file%/*}
 
-    if [ ! -d "$dfolder" ]; then
-        mkdir -p $dfolder
+    if [ ! -d "$dest_folder" ]; then
+        mkdir -p $dest_folder
     fi
 
-    cp "$tmplfile" "$dfile" #复制tmpl到目标文件
+    # 复制 template 到目标文件
+    cp "$template_file" "$dest_file"
 
     for tag in ${replace_tags[*]} ; do
-        newtag="$tag?$(date +%Y%m%d%H%M%S)"
-        sed -i "s/$tag/$newtag/g" "$dfile" #使用sed -i 替换文件内容
+        new_tag="$tag?$(date +%Y%m%d%H%M%S)"
+
+        # 使用sed -i 替换文件内容
+        sed -i "s/$tag/$new_tag/g" "$dest_file"
     done
 
-    convertnum=$(($convertnum+1))
+    convert_num=$(($convert_num+1))
 
-    tolog "$tmplfile convert to $dfile success"
+    to_log "$template_file convert to $dest_file success"
 }
 
-function tolog(){
+# 记录日志
+function to_log(){
     echo $1
 }
 
+# 更新 CSS 引用文件版本
 function update(){
-    if [ -d "$css_tmpl_path" ] && [ -d "$css_path" ]; then
+    if [ -d "$css_template_path" ] && [ -d "$css_path" ]; then
 
         if [ "$search_child" -eq 0 ]; then
             maxdepth=" -maxdepth 1 "
@@ -53,15 +57,15 @@ function update(){
             maxdepth=""
         fi
 
-        for file in $(find $css_tmpl_path $maxdepth -name "*.css" -type f) ; do
-            dfile=${file/$css_tmpl_path/$css_path}
-            create $file $dfile
+        for file in $(find $css_template_path $maxdepth -name "*.css" -type f) ; do
+            dest_file=${file/$css_template_path/$css_path}
+            create $file $dest_file
         done
 
-        echo "convert num: $convertnum"
+        echo "convert num: $convert_num"
 
     else
-        tolog "$css_tmpl_path or $css_path not exists"
+        to_log "$css_template_path or $css_path not exists"
     fi
 }
 
