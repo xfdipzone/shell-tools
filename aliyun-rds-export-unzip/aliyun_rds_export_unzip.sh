@@ -18,8 +18,8 @@ readonly SQL_DIR="./sql"
 # 创建 SQL 输出目录
 $(mkdir -p "$SQL_DIR")
 
-# 保存解压后重命名的 sql 文件
-sqlfile=()
+# 保存解压后重命名的 sql 文件集合
+sql_files=()
 
 # 遍历 ZIP_DIR 下所有 zip 文件（约定 ZIP_DIR 下只有一层目录）
 for file in $(find "$ZIP_DIR" -maxdepth 1 -name "*.zip" -type f) ; do
@@ -28,24 +28,24 @@ for file in $(find "$ZIP_DIR" -maxdepth 1 -name "*.zip" -type f) ; do
     filename=$(basename "$file")
 
     # 定义解压后重命名的文件名
-    tmp_sqlfile=$(echo $filename|sed 's/_[0-9]*_all_sql.zip/.sql/')
+    tmp_sql_file=$(echo $filename|sed 's/_[0-9]*_all_sql.zip/.sql/')
 
     # SQL 文件
-    output_sqlfile="$SQL_DIR/$tmp_sqlfile"
+    output_sql_file="$SQL_DIR/$tmp_sql_file"
 
     # 保存到数组
-    sqlfile+=("$output_sqlfile")
+    sql_files+=("$output_sql_file")
 
     # 执行解压（约定 ZIP 内只有一个文件）
     unzip_file=$(unzip $file|grep 'inflating'|awk -F ' ' '{print $2}'|head -n 1)
 
     # 重命名
-    $(mv $unzip_file $output_sqlfile)
+    $(mv $unzip_file $output_sql_file)
 
 done
 
 # 遍历所有 sql 文件，删除无用语句，且转为 utf8 not bom 编码
-for f in "${sqlfile[*]}"; do
+for f in "${sql_files[*]}"; do
 
     # 删除 ROW_FORMAT=XXX
     $(sed -i 's/ROW_FORMAT=[A-Z]*//g' $f)
