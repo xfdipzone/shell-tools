@@ -24,6 +24,12 @@ function compress(){
     # 参数：图片目录
     local path=$1
 
+    # 判断是否已安装 ImageMagick
+    if ! convert -version 2>/dev/null | grep -q "ImageMagick"; then
+        echo "未安装 ImageMagick，请先安装再执行此程序"
+        exit 1
+    fi
+
     if [ -d "$path" ]; then
 
         for file in $(find "$path" \( -name "*.jpg" -or -name "*.gif" -or -name "*.png" \) -type f -size +"$max_size" ); do
