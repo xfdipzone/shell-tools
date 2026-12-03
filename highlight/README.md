@@ -40,43 +40,43 @@ export PATH="/opt/homebrew/opt/gnu-getopt/bin:$PATH"
 
 `color`  设置文本颜色
 
-值 | 说明
---|--
-0 | BLACK
-1 | RED
-2 | GREEN
-3 | YELLOW
-4 | BLUE
-5 | PURPLE
-6 | CYAN
-7 | GREY
+| 值 | 说明 |
+| -- | -- |
+| 0 | BLACK |
+| 1 | RED |
+| 2 | GREEN |
+| 3 | YELLOW |
+| 4 | BLUE |
+| 5 | PURPLE |
+| 6 | CYAN |
+| 7 | GREY |
 
 `bgcolor` 设置背景颜色
 
-值 | 说明
---|--
-0 | BLACK
-1 | RED
-2 | GREEN
-3 | YELLOW
-4 | BLUE
-5 | PURPLE
-6 | CYAN
-7 | GREY
+| 值 | 说明 |
+| -- | -- |
+| 0 | BLACK |
+| 1 | RED |
+| 2 | GREEN |
+| 3 | YELLOW |
+| 4 | BLUE |
+| 5 | PURPLE |
+| 6 | CYAN |
+| 7 | GREY |
 
 `bold` 设置粗体
 
-值 | 说明
---|--
-0 | 不设置粗体
-1 | 粗体
+| 值 | 说明 |
+| -- | -- |
+| 0 | 不设置粗体 |
+| 1 | 粗体 |
 
 `underline` 设置下划线
 
-值 | 说明
---|--
-0 | 不设置下划线
-1 | 下划线
+| 值 | 说明 |
+| -- | -- |
+| 0 | 不设置下划线 |
+| 1 | 下划线 |
 
 ### 执行
 
